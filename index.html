@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clever Clothing - Modern E-commerce</title>
+    <link rel="stylesheet" href="user.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <div class="logo-box">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/300628b4-48ee-442f-a3e2-b350a84a87ae.png" alt="Clever Clothing logo with modern design and professional appearance" class="logo-image">
+                </div>
+                <span>CLEVER CLOTHING</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#products" class="nav-link">Products</a></li>
+                <li><a href="#faqs" class="nav-link">FAQs</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="nav-icons">
+                <div class="auth-buttons" id="authButtons">
+                    <button class="auth-btn login-btn" onclick="showLoginModal()">Login</button>
+                    <button class="auth-btn register-btn" onclick="showRegisterModal()">Register</button>
+                </div>
+                <div class="user-menu" id="userMenu" style="display: none;">
+                    <div class="user-info" onclick="toggleUserDropdown()">
+                        <i class="fas fa-user-circle"></i>
+                        <span id="userName">User</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="user-dropdown" id="userDropdown">
+                        <a href="#" onclick="showProfileModal()"><i class="fas fa-user"></i> Profile</a>
+                        <a href="#" onclick="showOrderHistory()"><i class="fas fa-shopping-bag"></i> Orders</a>
+                        <a href="#" onclick="logoutUser()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                </div>
+                <div class="wishlist-icon" onclick="showWishlistModal()">
+                    <i class="fas fa-heart"></i>
+                    <span class="wishlist-count">0</span>
+                </div>
+                <div class="cart-icon" onclick="showCartModal()">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count">0</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h2>Special Product</h2>
+            <p>Discover our latest collection of premium quality shirts designed for the modern individual. Stand out with style.</p>
+            <button class="cta-btn">Shop now</button>
+        </div>
+        <div class="hero-image">
+            <div class="image-slider">
+                <div class="slide active">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/833702a7-b045-4893-a6d0-bd980d5730ed.png" alt="Premium Collection Featured Shirt with modern design and superior quality" class="slider-image">
+                    <div class="slide-overlay">
+                        <h3>Premium Collection</h3>
+                        <p>Best Seller</p>
+                    </div>
+                </div>
+                <div class="slide">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/524f74cf-7094-44b3-8f57-a763621f5dae.png" alt="Be Clever Enough Premium T-Shirt with sophisticated branding and quality" class="slider-image">
+                    <div class="slide-overlay">
+                        <h3>Be Clever Enough</h3>
+                        <p>Best Seller</p>
+                    </div>
+                </div>
+                <div class="slide">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/cc5eeb15-c215-4831-a5d5-d1fc95a6fb15.png" alt="Clever Premium Quality Design Shirt with elegant styling and comfort" class="slider-image">
+                    <div class="slide-overlay">
+                        <h3>Clever Premium</h3>
+                        <p>Best Seller</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">About Us</h2>
+            
+            <div class="about-item">
+                <div class="about-content">
+                    <h3>How it started?</h3>
+                    <p>Our journey began with a simple idea: to create clothing that combines comfort, style, and intelligence. From humble beginnings to becoming a trusted brand, we've always focused on quality and innovation.</p>
+                    <button class="learn-more" onclick="showLearnMore('How it started', 'Our journey began in 2020 when our founder noticed a gap in the market for intelligent, comfortable clothing. Starting from a small workshop, we focused on creating designs that speak to the modern individual. Through dedication, quality craftsmanship, and listening to our customers, we have grown into the brand you see today. Every piece tells a story of innovation and passion.', 'https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/c6195467-6929-499d-a370-d7ed524d83cd.png')">Learn more</button>
+                </div>
+                <div class="about-image">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/beda6337-c952-4d95-8c68-b70b03717aef.png" alt="Lightbulb representing innovation, inspiration and the creative journey of Clever Clothing" class="about-img">
+                </div>
+            </div>
+
+            <div class="about-item reverse">
+                <div class="about-content">
+                    <h3>Where it is located?</h3>
+                    <p>Located in the heart of Tarlac City, our flagship store serves as the hub for our operations. Visit us to experience our complete collection and personalized service.</p>
+                    <button class="learn-more" onclick="showLearnMore('Our Location', 'Our main store is strategically located in Tarlac City, Central Luzon, making it easily accessible to our customers. The location was carefully chosen for its vibrant community and accessibility. We also have partner stores across the region, bringing Clever Clothing closer to you. Visit us to see our full collection and experience our commitment to quality firsthand.', 'https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/9e821d80-a369-445a-8366-9b7715d3fbd2.png')">Learn more</button>
+                </div>
+                <div class="about-image">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/fcfae3a3-fa17-4fe9-86ec-30065fbaab87.png" alt="Tarlac City store location showing modern retail space and welcoming storefront" class="about-img">
+                </div>
+            </div>
+
+            <div class="about-item">
+                <div class="about-content">
+                    <h3>The Business</h3>
+                    <p>Clever Clothing is more than just a brand - we're a community of individuals who believe in expressing intelligence through style. Our business model focuses on sustainable practices and customer satisfaction.</p>
+                    <button class="learn-more" onclick="showLearnMore('Our Business', 'Clever Clothing operates on the principle of intelligent fashion. We combine modern designs with traditional craftsmanship, ensuring each piece meets our high standards. Our business model emphasizes sustainability, fair labor practices, and community engagement. We work directly with local suppliers and maintain ethical production standards. Our goal is not just to sell clothes, but to build lasting relationships with our customers.', 'https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/d9df9e4b-a49d-492c-91d5-3ad96eb6d8f3.png')">Learn more</button>
+                </div>
+                <div class="about-image">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/c7b27187-094f-4907-bc65-679f1ff61c0a.png" alt="Business model representation showing sustainability practices and community engagement" class="about-img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products">
+        <div class="container">
+            <h2 class="section-title">Best Sellers</h2>
+            
+            <div class="category-header">
+                <h3>Featured Collection</h3>
+                <button class="see-all" onclick="showAllProductsPage()">See all (<span id="totalProductsCount">4</span>)</button>
+            </div>
+            
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be loaded dynamically from database -->
+                <div class="loading-products">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <p>Loading products...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- All Products Page (Hidden by default) -->
+    <section id="all-products" class="all-products-page" style="display: none;">
+        <div class="container">
+            <div class="page-header">
+                <button class="back-btn" onclick="goBackHome()">Back to Home</button>
+                <h2 class="page-title">All Products</h2>
+            </div>
+            
+            <div class="all-products-grid" id="allProductsGrid">
+                <!-- All products will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQs Section -->
+    <section id="faqs" class="faqs">
+        <div class="container">
+            <h2 class="section-title">FAQs</h2>
+            <div class="faqs-grid">
+                <div class="faq-item">
+                    <button class="faq-question">
+                        What materials are used in your shirts?
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>We use premium quality cotton blends and sustainable materials to ensure comfort and durability in all our products.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <button class="faq-question">
+                        How do I know which size to order?
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Please refer to our size guide available on each product page. If you're unsure, contact us for personalized sizing assistance.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <button class="faq-question">
+                        What is your return policy?
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>The shop does not refund any item. We only replace the item if there are manufacturing defects or size issues within 7 days of purchase.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <button class="faq-question">
+                        How long does delivery take?
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Delivery within Tarlac City takes 1-2 business days. Other locations may take 3-5 business days depending on the area.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Do you offer bulk orders or discounts?
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Yes, we offer discounts for bulk orders. Please contact us directly to discuss pricing for orders of 10 or more items.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Can I customize or personalize my shirt?
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>We offer limited customization options. Please contact us with your requirements and we'll let you know what's possible.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <div class="logo-box-footer">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/271ba026-ccbe-4eae-888b-0d1353d79cd8.png" alt="Clever Clothing company logo with professional branding" class="logo-image">
+                        </div>
+                        <span>CLEVER CLOTHING</span>
+                    </div>
+                    <div class="contact-info">
+                        <p><i class="fas fa-map-marker-alt"></i> Tarlac City, Central Luzon, Philippines</p>
+                        <p><i class="fas fa-phone"></i> +63 123 456 7893</p>
+                        <p><i class="fas fa-envelope"></i> cleverclothing@gmail.com</p>
+                        <p><i class="fas fa-clock"></i> 8:00 AM - 10:00 PM</p>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <div class="link-column">
+                        <h4>Navigation</h4>
+                        <ul>
+                            <li><a href="#home" class="footer-nav-link">Home</a></li>
+                            <li><a href="#about" class="footer-nav-link">About</a></li>
+                            <li><a href="#products" class="footer-nav-link">Products</a></li>
+                            <li><a href="#faqs" class="footer-nav-link">FAQs</a></li>
+                            <li><a href="#contact" class="footer-nav-link">Contact</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="newsletter">
+                    <h4>Would like to talk about your future project?</h4>
+                    <form class="newsletter-form" id="contactForm">
+                        <input type="email" placeholder="Your email" id="contactEmail" required>
+                        <textarea placeholder="Your message" id="contactMessage" required></textarea>
+                        <button type="submit">Send</button>
+                    </form>
+                    <div class="social-links">
+                        <h5>Follow Us!</h5>
+                        <div class="social-icons">
+                            <a href="https://facebook.com/cleverclothing" target="_blank"><i class="fab fa-facebook"></i></a>
+                            <a href="#" onclick="showInstagramMessage()"><i class="fab fa-instagram"></i></a>
+                            <a href="https://tiktok.com/@cleverclothing" target="_blank"><i class="fab fa-tiktok"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-divider"></div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Clever Clothing • Privacy • Terms</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Authentication Modals -->
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content auth-modal">
+            <span class="close">&times;</span>
+            <div class="auth-header">
+                <h2>Welcome Back</h2>
+                <p>Sign in to your account</p>
+            </div>
+            <form id="loginForm" class="auth-form">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <div class="password-input-container">
+                        <input type="password" id="loginPassword" name="password" required>
+                        <button type="button" class="password-toggle" onclick="togglePasswordField('loginPassword')">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="auth-submit-btn">
+                        <span class="btn-text">Sign In</span>
+                        <div class="loading-spinner" style="display: none;"></div>
+                    </button>
+                    <a href="#" onclick="showForgotPasswordModal()" class="forgot-link">Forgot Password?</a>
+                </div>
+                <div class="auth-switch">
+                    <p>Don't have an account? <a href="#" onclick="switchToRegister()">Sign up</a></p>
+                </div>
+                <div id="loginError" class="error-message" style="display: none;"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content auth-modal">
+            <span class="close">&times;</span>
+            <div class="auth-header">
+                <h2>Create Account</h2>
+                <p>Join our community</p>
+            </div>
+            <form id="registerForm" class="auth-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="registerName">Full Name</label>
+                        <input type="text" id="registerName" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerEmail">Email</label>
+                        <input type="email" id="registerEmail" name="email" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="registerPhone">Phone Number</label>
+                    <div class="phone-input-group">
+                        <span class="phone-prefix">+63</span>
+                        <input type="tel" id="registerPhone" name="phone" placeholder="9123456789" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Password</label>
+                    <div class="password-input-container">
+                        <input type="password" id="registerPassword" name="password" required minlength="6">
+                        <button type="button" class="password-toggle" onclick="togglePasswordField('registerPassword')">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <small class="form-hint">At least 6 characters</small>
+                </div>
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <div class="password-input-container">
+                        <input type="password" id="confirmPassword" name="confirmPassword" required>
+                        <button type="button" class="password-toggle" onclick="togglePasswordField('confirmPassword')">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="auth-submit-btn">
+                        <span class="btn-text">Create Account</span>
+                        <div class="loading-spinner" style="display: none;"></div>
+                    </button>
+                </div>
+                <div class="auth-switch">
+                    <p>Already have an account? <a href="#" onclick="switchToLogin()">Sign in</a></p>
+                </div>
+                <div id="registerError" class="error-message" style="display: none;"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Forgot Password Modal -->
+    <div id="forgotPasswordModal" class="modal">
+        <div class="modal-content auth-modal">
+            <span class="close">&times;</span>
+            <div class="auth-header">
+                <h2>Reset Password</h2>
+                <p>Enter your email to receive reset instructions</p>
+            </div>
+            <form id="forgotPasswordForm" class="auth-form">
+                <div class="form-group">
+                    <label for="forgotEmail">Email</label>
+                    <input type="email" id="forgotEmail" name="email" required>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="auth-submit-btn">
+                        <span class="btn-text">Send Reset Link</span>
+                        <div class="loading-spinner" style="display: none;"></div>
+                    </button>
+                </div>
+                <div class="auth-switch">
+                    <p><a href="#" onclick="switchToLogin()">Back to Sign In</a></p>
+                </div>
+                <div id="forgotError" class="error-message" style="display: none;"></div>
+                <div id="forgotSuccess" class="success-message" style="display: none;"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- All existing modals from user.html -->
+    <!-- Wishlist Modal -->
+    <div id="wishlistModal" class="modal">
+        <div class="modal-content wishlist-content">
+            <span class="close">&times;</span>
+            <div class="wishlist-header">
+                <h2>My Wishlist</h2>
+            </div>
+            <div class="wishlist-items" id="wishlistItems"></div>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content cart-content">
+            <span class="close">&times;</span>
+            <div class="cart-header">
+                <h2>Shopping Cart</h2>
+                <div class="add-item-btn" onclick="showProducts()">Add Item</div>
+            </div>
+            <div class="cart-items" id="cartItems"></div>
+            <div class="cart-summary">
+                <div class="cart-total">
+                    <span>Total: </span>
+                    <span id="cartTotalAmount">₱0.00</span>
+                </div>
+                <button class="checkout-from-cart-btn" onclick="proceedToCheckoutFromCart()">Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Detail Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="product-detail">
+                <div class="product-images">
+                    <div class="main-image" id="mainProductImage">
+                        <img src="" alt="Product" id="mainProductImg" class="product-detail-img">
+                    </div>
+                    <div class="thumbnail-images">
+                        <div class="thumbnail active" onclick="changeImage(0)">
+                            <img src="" alt="Product" id="thumb1Img" class="thumbnail-img">
+                        </div>
+                        <div class="thumbnail" onclick="changeImage(1)">
+                            <img src="" alt="Product" id="thumb2Img" class="thumbnail-img">
+                        </div>
+                    </div>
+                </div>
+                <div class="product-details">
+                    <h2 id="productTitle">Product Name</h2>
+                    <p id="productDescription">Product description</p>
+                    <div class="price-section">
+                        <span class="current-price" id="productPrice">₱0.00</span>
+                    </div>
+                    <div class="product-options">
+                        <div class="size-selector">
+                            <label>Choose Size</label>
+                            <select id="sizeSelect">
+                                <option value="XS">XS</option>
+                                <option value="S">S</option>
+                                <option value="M" selected>M</option>
+                                <option value="L">L</option>
+                                <option value="XL">XL</option>
+                            </select>
+                        </div>
+                        <div class="quantity-selector">
+                            <label>Quantity</label>
+                            <div class="quantity-controls">
+                                <button onclick="decreaseQuantity()">-</button>
+                                <input type="number" id="quantity" value="1" min="1">
+                                <button onclick="increaseQuantity()">+</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="add-to-cart-btn" onclick="addToCartFromModal()">Add to Cart</button>
+                        <button class="checkout-btn" onclick="proceedToCheckout()">Buy Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Additional modals will be added here as needed -->
+
+    <!-- Notification -->
+    <div id="notification" class="notification"></div>
+
+    <!-- Cart Notification -->
+    <div id="cartNotification" class="cart-notification">
+        <div class="cart-notification-content">
+            <span id="cartNotificationText">Item added to cart!</span>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+        <div class="loading-content">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Loading...</p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="supabase-config.js"></script>
+    <script src="user-modern.js"></script>
+</body>
+</html>

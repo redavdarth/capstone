@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clever Clothing - Admin Dashboard</title>
+    <link rel="stylesheet" href="admin.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="login-screen">
+        <div class="login-container">
+            <div class="login-header">
+                <div class="logo">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/27c6b0cb-b340-4e97-9f8d-62b0ff9b4da1.png" alt="Clever Clothing admin dashboard logo with professional design" class="logo-image">
+                    <span>CLEVER CLOTHING</span>
+                </div>
+                <h2>Admin Dashboard</h2>
+                <p class="login-subtitle">Modern Database-Powered Management</p>
+            </div>
+            
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label for="username">Email</label>
+                    <input type="email" id="username" name="username" required>
+                    <small class="form-hint">Use your admin email address</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="password-input-container">
+                        <input type="password" id="password" name="password" required>
+                        <button type="button" class="password-toggle" onclick="togglePassword()">
+                            <i class="fas fa-eye" id="passwordToggleIcon"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <button type="submit" class="login-btn">
+                    <span class="btn-text">Access Dashboard</span>
+                    <div class="loading-spinner" style="display: none;"></div>
+                </button>
+                
+                <div id="loginError" class="error-message" style="display: none;"></div>
+                
+                <div class="login-help">
+                    <a href="#" onclick="showForgotPassword()">Forgot Password?</a>
+                    <div class="database-status" id="databaseStatus">
+                        <i class="fas fa-circle" id="statusIcon"></i>
+                        <span id="statusText">Checking database connection...</span>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboard" class="dashboard" style="display: none;">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-left">
+                <div class="logo">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/2f159710-ef0c-4c9c-ad61-e4f076a340ed.png" alt="Clever Clothing admin dashboard logo with professional design" class="logo-image">
+                    <span>CLEVER CLOTHING</span>
+                </div>
+                <div class="database-indicator">
+                    <i class="fas fa-database" id="dbIndicator"></i>
+                    <span class="db-status">Connected</span>
+                </div>
+            </div>
+            
+            <div class="header-center">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search products, orders, customers..." id="globalSearch">
+                </div>
+            </div>
+            
+            <div class="header-right">
+                <div class="real-time-indicator" id="realTimeIndicator">
+                    <i class="fas fa-wifi"></i>
+                    <span>Real-time</span>
+                </div>
+                <div class="notification-bell" onclick="adminDashboard.toggleNotifications()">
+                    <i class="fas fa-bell"></i>
+                    <span id="notificationCount" class="notification-badge" style="display: none;">0</span>
+                </div>
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <div class="user-details">
+                        <span id="currentUser" class="username"></span>
+                        <span id="userRole" class="user-role"></span>
+                    </div>
+                </div>
+                <button id="logoutBtn" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Logout
+                </button>
+            </div>
+        </header>
+
+        <!-- Notification Dropdown -->
+        <div id="notificationDropdown" class="notification-dropdown" style="display: none;">
+            <div class="notification-header">
+                <h4>Real-time Notifications</h4>
+                <button onclick="adminDashboard.markAllRead()" class="mark-read-btn">Mark All Read</button>
+            </div>
+            <div id="notificationList" class="notification-list">
+                <div class="no-notifications">No notifications</div>
+            </div>
+        </div>
+
+        <div class="dashboard-container">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <nav class="sidebar-nav">
+                    <ul class="nav-menu">
+                        <li class="nav-item">
+                            <a href="#dashboard-overview" class="nav-link active" data-section="dashboard">
+                                <i class="fas fa-tachometer-alt"></i>
+                                <span>Dashboard</span>
+                                <div class="real-time-dot"></div>
+                            </a>
+                        </li>
+                        <li class="nav-item" id="productsNavItem">
+                            <a href="#products" class="nav-link" data-section="products">
+                                <i class="fas fa-box"></i>
+                                <span>Products</span>
+                                <div class="item-count" id="productsCount">0</div>
+                            </a>
+                        </li>
+                        <li class="nav-item" id="ordersNavItem">
+                            <a href="#orders" class="nav-link" data-section="orders">
+                                <i class="fas fa-shopping-cart"></i>
+                                <span>Orders</span>
+                                <div class="item-count" id="ordersCount">0</div>
+                            </a>
+                        </li>
+                        <li class="nav-item" id="customersNavItem">
+                            <a href="#customers" class="nav-link" data-section="customers">
+                                <i class="fas fa-users"></i>
+                                <span>Customers</span>
+                                <div class="item-count" id="customersCount">0</div>
+                            </a>
+                        </li>
+                        <li class="nav-item" id="inventoryNavItem">
+                            <a href="#inventory" class="nav-link" data-section="inventory">
+                                <i class="fas fa-warehouse"></i>
+                                <span>Inventory</span>
+                                <div class="alert-dot" id="inventoryAlert" style="display: none;"></div>
+                            </a>
+                        </li>
+                        <li class="nav-item" id="analyticsNavItem">
+                            <a href="#analytics" class="nav-link" data-section="analytics">
+                                <i class="fas fa-chart-bar"></i>
+                                <span>Analytics</span>
+                            </a>
+                        </li>
+                        <li class="nav-item" id="settingsNavItem">
+                            <a href="#settings" class="nav-link" data-section="settings">
+                                <i class="fas fa-cog"></i>
+                                <span>Settings</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+                
+                <div class="sidebar-footer">
+                    <div class="version-info">
+                        <i class="fas fa-code-branch"></i>
+                        <span>v2.0 - Supabase</span>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <!-- Dashboard Overview Section -->
+                <section id="dashboardSection" class="content-section active">
+                    <div class="section-header">
+                        <div class="header-left">
+                            <h1>Dashboard Overview</h1>
+                            <p class="section-subtitle">Real-time business insights powered by Supabase</p>
+                        </div>
+                        <div class="header-right">
+                            <div class="date-info">
+                                <i class="fas fa-calendar"></i>
+                                <span id="currentDate"></span>
+                            </div>
+                            <button class="refresh-btn" onclick="adminDashboard.refreshDashboard()">
+                                <i class="fas fa-sync-alt"></i>
+                                Refresh
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Stats Cards with Real-time Updates -->
+                    <div class="stats-grid">
+                        <div class="stat-card primary">
+                            <div class="stat-icon">
+                                <i class="fas fa-shopping-bag"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="totalOrders">0</h3>
+                                <p>Total Orders</p>
+                                <span class="stat-trend" id="ordersTrend">
+                                    <i class="fas fa-arrow-up"></i>
+                                    +12% from last month
+                                </span>
+                            </div>
+                            <div class="stat-chart" id="ordersChart">
+                                <!-- Mini chart will be rendered here -->
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card success">
+                            <div class="stat-icon">
+                                <i class="fas fa-peso-sign"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="totalRevenue">₱0</h3>
+                                <p>Total Revenue</p>
+                                <span class="stat-trend" id="revenueTrend">
+                                    <i class="fas fa-arrow-up"></i>
+                                    +8% from last month
+                                </span>
+                            </div>
+                            <div class="stat-chart" id="revenueChart">
+                                <!-- Mini chart will be rendered here -->
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card info">
+                            <div class="stat-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="totalCustomers">0</h3>
+                                <p>Total Customers</p>
+                                <span class="stat-trend" id="customersTrend">
+                                    <i class="fas fa-arrow-up"></i>
+                                    +15% from last month
+                                </span>
+                            </div>
+                            <div class="stat-chart" id="customersChart">
+                                <!-- Mini chart will be rendered here -->
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card warning">
+                            <div class="stat-icon">
+                                <i class="fas fa-box"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="totalProducts">0</h3>
+                                <p>Total Products</p>
+                                <span class="stat-trend" id="productsTrend">
+                                    <i class="fas fa-plus"></i>
+                                    2 new products
+                                </span>
+                            </div>
+                            <div class="stat-alert" id="lowStockAlert" style="display: none;">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                Low stock items
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions with Real-time Status -->
+                    <div class="quick-actions-section">
+                        <h2>Quick Actions</h2>
+                        <div class="action-grid">
+                            <div class="action-card" onclick="adminDashboard.showAddProductModal()">
+                                <i class="fas fa-plus-circle"></i>
+                                <h3>Add Product</h3>
+                                <p>Add new product to catalog</p>
+                            </div>
+                            <div class="action-card" onclick="adminDashboard.showSection('orders')">
+                                <i class="fas fa-eye"></i>
+                                <h3>View Orders</h3>
+                                <p>Manage customer orders</p>
+                                <div class="action-badge" id="pendingOrdersBadge">0</div>
+                            </div>
+                            <div class="action-card" onclick="adminDashboard.showSection('customers')">
+                                <i class="fas fa-user-plus"></i>
+                                <h3>Customer Management</h3>
+                                <p>View and manage customers</p>
+                            </div>
+                            <div class="action-card" onclick="adminDashboard.showSection('inventory')">
+                                <i class="fas fa-warehouse"></i>
+                                <h3>Inventory Check</h3>
+                                <p>Monitor stock levels</p>
+                                <div class="action-alert" id="stockAlert" style="display: none;">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Real-time Order Activity -->
+                    <div class="activity-section">
+                        <div class="section-header">
+                            <h2>Recent Activity</h2>
+                            <div class="activity-controls">
+                                <button class="filter-btn active" data-filter="all">All</button>
+                                <button class="filter-btn" data-filter="orders">Orders</button>
+                                <button class="filter-btn" data-filter="customers">Customers</button>
+                                <button class="filter-btn" data-filter="products">Products</button>
+                            </div>
+                        </div>
+                        <div class="activity-feed" id="activityFeed">
+                            <div class="activity-item">
+                                <div class="activity-icon">
+                                    <i class="fas fa-shopping-cart"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <p><strong>New order received</strong></p>
+                                    <p>Order #CC12345 from John Doe</p>
+                                    <small>2 minutes ago</small>
+                                </div>
+                            </div>
+                            <!-- More activity items will be loaded dynamically -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Products Section -->
+                <section id="productsSection" class="content-section">
+                    <div class="section-header">
+                        <div class="header-left">
+                            <h1>Product Management</h1>
+                            <p class="section-subtitle">Manage your product catalog</p>
+                        </div>
+                        <div class="header-right">
+                            <div class="filter-controls">
+                                <select id="productCategoryFilter" class="filter-select">
+                                    <option value="all">All Categories</option>
+                                    <option value="shirts">Shirts</option>
+                                    <option value="pants">Pants</option>
+                                    <option value="accessories">Accessories</option>
+                                </select>
+                                <select id="productStatusFilter" class="filter-select">
+                                    <option value="all">All Status</option>
+                                    <option value="active">Active</option>
+                                    <option value="inactive">Inactive</option>
+                                    <option value="low-stock">Low Stock</option>
+                                </select>
+                            </div>
+                            <button id="addProductBtn" class="primary-btn">
+                                <i class="fas fa-plus"></i>
+                                Add Product
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="products-container">
+                        <div class="products-grid" id="productsGrid">
+                            <div class="loading-skeleton">
+                                <div class="skeleton-card"></div>
+                                <div class="skeleton-card"></div>
+                                <div class="skeleton-card"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Orders Section -->
+                <section id="ordersSection" class="content-section">
+                    <div class="section-header">
+                        <div class="header-left">
+                            <h1>Order Management</h1>
+                            <p class="section-subtitle">Track and manage customer orders</p>
+                        </div>
+                        <div class="header-right">
+                            <div class="filter-controls">
+                                <select id="orderStatusFilter" class="filter-select">
+                                    <option value="all">All Orders</option>
+                                    <option value="pending">Pending</option>
+                                    <option value="processing">Processing</option>
+                                    <option value="completed">Completed</option>
+                                    <option value="cancelled">Cancelled</option>
+                                </select>
+                                <input type="date" id="orderDateFilter" class="date-input">
+                            </div>
+                            <button class="export-btn" onclick="adminDashboard.exportOrders()">
+                                <i class="fas fa-download"></i>
+                                Export
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>
+                                        <input type="checkbox" id="selectAllOrders">
+                                    </th>
+                                    <th>Order ID</th>
+                                    <th>Customer</th>
+                                    <th>Date</th>
+                                    <th>Items</th>
+                                    <th>Total</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ordersTableBody">
+                                <tr>
+                                    <td colspan="8" class="loading-row">
+                                        <i class="fas fa-spinner fa-spin"></i>
+                                        Loading orders...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Additional sections would continue here... -->
+                
+            </main>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <!-- Product Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="productModalTitle">Add Product</h2>
+                <span class="close">&times;</span>
+            </div>
+            <form id="productForm" class="modal-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Product Name</label>
+                        <input type="text" id="productName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Price (₱)</label>
+                        <input type="number" id="productPrice" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select id="productCategory" required>
+                            <option value="shirts">Shirts</option>
+                            <option value="pants">Pants</option>
+                            <option value="accessories">Accessories</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Stock Quantity</label>
+                        <input type="number" id="productStock" min="0" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="productDescription" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Product Image</label>
+                    <div class="file-upload-area" id="imageUploadArea">
+                        <input type="file" id="productImage" accept="image/*" hidden>
+                        <div class="upload-placeholder" onclick="document.getElementById('productImage').click()">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>Click to upload image or drag and drop</p>
+                            <small>PNG, JPG up to 5MB</small>
+                        </div>
+                        <div class="image-preview" id="imagePreview" style="display: none;">
+                            <img id="previewImg" src="" alt="Preview">
+                            <button type="button" class="remove-image" onclick="removeImagePreview()">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="secondary-btn" onclick="closeModal('productModal')">Cancel</button>
+                    <button type="submit" class="primary-btn">
+                        <span class="btn-text">Save Product</span>
+                        <div class="loading-spinner" style="display: none;"></div>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="notification" class="notification-toast"></div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+        <div class="loading-content">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Processing...</p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="supabase-config.js"></script>
+    <script src="admin-modern.js"></script>
+</body>
+</html>

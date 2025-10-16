@@ -1,0 +1,47 @@
+{
+  "name": "clever-clothing-supabase",
+  "version": "2.0.0",
+  "description": "Modern e-commerce platform for Clever Clothing with Supabase integration",
+  "main": "index.html",
+  "scripts": {
+    "start": "serve -s . -p 3000",
+    "build": "echo 'Static site - no build required'",
+    "dev": "live-server --port=3000",
+    "setup": "node setup.js",
+    "test": "echo 'Tests will be added in future versions'",
+    "deploy": "echo 'Deploy script - configure for your hosting provider'"
+  },
+  "keywords": [
+    "ecommerce",
+    "supabase",
+    "clothing",
+    "retail",
+    "javascript",
+    "real-time"
+  ],
+  "author": "Clever Clothing Team",
+  "license": "MIT",
+  "devDependencies": {
+    "live-server": "^1.2.2",
+    "serve": "^14.2.1"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.39.0"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/redavdarth/capstone.git"
+  },
+  "homepage": "https://clever-clothing.com",
+  "bugs": {
+    "url": "https://github.com/redavdarth/capstone/issues"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead"
+  ]
+}
